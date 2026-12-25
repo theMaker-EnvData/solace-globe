@@ -95,6 +95,8 @@ python -m solace_globe train --archive ARCHIVE --record obs.npy --model mymodel/
 
 `prepare` withholds the stations of every tenth cell of 150 km, builds the regions and computes the weights, scales and
 statistics of the training. `train` follows the paper: complete forecasts of 96 hours from random hours of 2022 and 2023.
+For the withheld stations of the paper, use `model24/stations.csv` with `--withhold 0`, which keeps its column `withheld`. A share
+above 0 draws other cells.
 `--truth reanalysis` and `--start-from reanalysis` give the other models of the paired experiment, `--truth "stations only"
 --start-from "stations only"` the training without any reanalysis. A step takes 15 s on one RTX PRO 6000, and an interrupted
 training goes on from its last saved step.
